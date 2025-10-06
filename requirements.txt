@@ -1,0 +1,17 @@
+# FastAPI + ASGI server
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+
+# Firebase / Google Cloud
+firebase-admin==6.5.0
+google-auth==2.35.0
+google-cloud-storage==2.18.2
+# Gemini / Generative AI
+google-generativeai==0.8.3
+# protobuf 5.x triggers 'Descriptors cannot be created directly' with sentencepiece/tokenizers on deploy.
+# Use 3.20.x LTS compatible with existing prebuilt wheels. Upgrade later when libs updated.
+
+# Hugging Face / Transformers
+transformers==4.45.2
+torch==2.3.1        # prebuilt wheel for Python 3.12
+sentencepiece==0.1.99

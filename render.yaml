@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: fastapi-backend
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: "pip install --upgrade pip && pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --workers 4 --timeout-keep-alive 120"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.5
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      # Render supplies PORT at runtime; avoid declaring it here
